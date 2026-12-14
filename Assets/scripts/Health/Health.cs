@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    [Header("Health")]
     [SerializeField] private float startingHealth;
     public float currentHealth { get; private set; }
     private Animator anim;
     private bool dead;
+
+    [Header("Components")]
+    [SerializeField] private Behaviour[] components;
 
     private void Awake()
     {
@@ -26,7 +30,22 @@ public class Health : MonoBehaviour
             if (!dead)
             {
                 anim.SetTrigger("die");
-                GetComponent<playerMovement>().enabled = false;
+
+                //Deactivate all attached component classes
+                foreach (Behaviour component in components)
+                    component.enabled = false;
+
+                ////Player
+                //if (GetComponent<playerMovement>()  != null) 
+                //    GetComponent<playerMovement>().enabled = false;
+
+                ////Enemy
+                //if(GetComponentInParent<EnemyPatrol>() != null)
+                //    GetComponentInParent<EnemyPatrol>().enabled = false;
+
+                //if(GetComponent<MeleeEnemy>() != null)
+                //    GetComponent<MeleeEnemy>().enabled = false;
+
                 dead = true;
             }
         }
@@ -34,5 +53,10 @@ public class Health : MonoBehaviour
     public void AddHealth(float _value)
     {
         currentHealth = Mathf.Clamp(currentHealth + _value, 0, startingHealth);
+    }
+
+    private void Deactivate()
+    {
+        gameObject.SetActive(false);
     }
 }
