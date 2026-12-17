@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: a67e283fd58bb7c4e9ec1523995a13f8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - deathSound: {fileID: 8300000, guid: a65de2405f5e3924a8644eac3675bd8b, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
